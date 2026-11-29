@@ -1,0 +1,18 @@
+# Exemple de configuration MyVidLib
+# Copier vers %LOCALAPPDATA%\MyVidLib\config.toml et adapter
+
+[app]
+theme = "dark"
+language = "fr"
+log_level = "INFO"
+
+[server]
+enabled = false
+host = "127.0.0.1"
+port = 8765
+
+[providers]
+tmdb_enabled = false
+# tmdb_api_key = "votre_clé_ici"
+animeka_enabled = false
+animesama_enabled = false
