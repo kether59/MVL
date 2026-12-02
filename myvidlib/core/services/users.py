@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import hashlib
+from myvidlib.utils.security import hash_password, verify_password
 from typing import Optional
 
 from sqlalchemy import select
@@ -25,11 +25,6 @@ logger = get_logger("core.services.users")
 
 DEFAULT_USER = "local"
 
-
-def _hash(password: str) -> str:
-    return hashlib.sha256(password.encode("utf-8")).hexdigest()
-
-
 class UserService:
     def __init__(self, session: Session) -> None:
         self.session = session
@@ -39,7 +34,7 @@ class UserService:
         if user is None:
             user = User(
                 username=DEFAULT_USER,
-                password_hash=_hash(""),
+                password_hash=hash_password(""),          # ← changé
                 role=UserRole.ADMIN,
                 display_name="Local",
             )
@@ -53,7 +48,7 @@ class UserService:
     def create_user(self, username: str, display_name: Optional[str] = None, password: str = "") -> User:
         user = User(
             username=username.strip(),
-            password_hash=_hash(password),
+            password_hash=hash_password(password),        # ← changé
             role=UserRole.USER,
             display_name=display_name or username,
         )
@@ -63,6 +58,10 @@ class UserService:
 
     def get_user(self, user_id: int) -> Optional[User]:
         return self.session.get(User, user_id)
+
+    def check_password(self, user: User, password: str) -> bool:
+        """Vérifie le mot de passe d'un utilisateur."""
+        return verify_password(password, user.password_hash)
 
     # --- Visionnage ---
     def set_status(

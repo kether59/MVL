@@ -11,6 +11,7 @@ watchdog>=3.0.0
 xxhash>=3.4.1
 python-dotenv>=1.0.0
 tomli-w>=1.0.0
+bcrypt>=4.1.0
 
 # Optionnel (développement)
 pytest>=7.4.0

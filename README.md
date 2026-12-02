@@ -49,7 +49,6 @@ Ordre de matching (séries/animés) : **Animeka → Anime-Sama → TMDB → TVDB
 ## Installation
 
 ```bash
-cd myvidlib
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -r requirements.txt
@@ -74,7 +73,13 @@ myvidlib/
   ui/            PySide6 (main, grids, detail)
   server/        web LAN (catalogue + stream)
 ```
+## Capture d'écran de test (V7)
 
+![Capture-3.jpg](docs/Capture-3.jpg)
+![Capture-4.jpg](docs/Capture-4.jpg)
+
+> Les affiches et posters visibles dans les captures d’écran appartiennent à leurs ayants droit respectifs.
+> Elles sont affichées uniquement à des fins de démonstration de l’application.
 ---
 
 ## Roadmap réalisée
@@ -100,7 +105,12 @@ Voir [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 
-## Licence / usage
+## Licence
 
-Usage personnel. Respecter les conditions des sites et API externes. Aucun téléchargement automatique de contenus
-protégés.
+Ce projet est sous licence [MIT]([LICENCE.md](LICENCE.md)).
+
+Vous êtes libre de l’utiliser, le modifier et le redistribuer, y compris pour un usage commercial, tant que vous conservez la notice de copyright.
+
+**Note importante** :
+- Aucun téléchargement automatique de contenus protégés n’est effectué.
+- Respectez les conditions d’utilisation des API et sites tiers (TMDB, TheTVDB, Animeka, Anime-Sama, etc.).

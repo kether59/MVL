@@ -48,23 +48,31 @@ def _ensure_default_admin() -> None:
 
     from myvidlib.db.engine import session_scope
     from myvidlib.db.models import User, UserRole
+    from myvidlib.utils.security import hash_password
+    from myvidlib.utils.logging import get_logger
+
+    logger = get_logger("main")
 
     with session_scope() as session:
-        count = session.scalar(select(User).limit(1))
-        if count is None:
-            # Mot de passe par défaut : admin (à changer en production)
-            # Hash simple pour V1 – sera remplacé par bcrypt en V5
-            import hashlib
-            password_hash = hashlib.sha256(b"admin").hexdigest()
-            admin = User(
-                username="admin",
-                password_hash=password_hash,
-                role=UserRole.ADMIN,
-                display_name="Administrateur",
-            )
-            session.add(admin)
-            logger = get_logger("main")
-            logger.info("Utilisateur admin créé (username=admin, password=admin)")
+        # On regarde s'il existe déjà au moins un utilisateur
+        existing = session.scalar(select(User).limit(1))
+        if existing is not None:
+            return
+
+        # Création de l'admin initial
+        # Note : on garde "admin" / "admin" pour le premier lancement,
+        # mais maintenant avec un vrai bcrypt.
+        admin = User(
+            username="admin",
+            password_hash=hash_password("admin"),
+            role=UserRole.ADMIN,
+            display_name="Administrateur",
+        )
+        session.add(admin)
+        logger.info(
+            "Utilisateur admin créé (username=admin, password=admin) — "
+            "changez ce mot de passe dès que possible"
+        )
 
 
 if __name__ == "__main__":
